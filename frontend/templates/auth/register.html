@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Register - AfterWords{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-8">
+    <div style="background: linear-gradient(135deg, white 0%, #FEFBF7 100%); border: 1px solid #E8D9D9; border-radius: 2rem; box-shadow: 0 8px 30px rgba(168, 154, 207, 0.1); padding: 2rem; width: 100%; max-width: 420px;">
+        <h2 style="font-size: 1.8rem; font-weight: 500; text-align: center; margin-bottom: 2rem; color: #8B7BA8; letter-spacing: -0.3px;">Create Your Account 🌷</h2>
+        
+        <form method="POST" class="space-y-5" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            
+            <div>
+                <label style="display: block; color: #5A5A5A; font-weight: 500; margin-bottom: 0.6rem; font-size: 0.95rem;">Username</label>
+                <input type="text" name="username" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid #E8D9D9; border-radius: 1rem; font-size: 1rem; background-color: #FFFCF9; color: #5A5A5A; transition: all 0.3s ease;" placeholder="Choose a username" class="focus:outline-none focus:border-purple-300">
+            </div>
+            
+            <div>
+                <label style="display: block; color: #5A5A5A; font-weight: 500; margin-bottom: 0.6rem; font-size: 0.95rem;">Email</label>
+                <input type="email" name="email" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid #E8D9D9; border-radius: 1rem; font-size: 1rem; background-color: #FFFCF9; color: #5A5A5A; transition: all 0.3s ease;" placeholder="Your email" class="focus:outline-none focus:border-purple-300">
+            </div>
+            
+            <div>
+                <label style="display: block; color: #5A5A5A; font-weight: 500; margin-bottom: 0.6rem; font-size: 0.95rem;">Password</label>
+                <input type="password" name="password" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid #E8D9D9; border-radius: 1rem; font-size: 1rem; background-color: #FFFCF9; color: #5A5A5A; transition: all 0.3s ease;" placeholder="Create a password" class="focus:outline-none focus:border-purple-300">
+                <p style="font-size: 0.85rem; color: #A89ACF; margin-top: 0.3rem;">At least 6 characters</p>
+            </div>
+            
+            <div>
+                <label style="display: block; color: #5A5A5A; font-weight: 500; margin-bottom: 0.6rem; font-size: 0.95rem;">Confirm Password</label>
+                <input type="password" name="password_confirm" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid #E8D9D9; border-radius: 1rem; font-size: 1rem; background-color: #FFFCF9; color: #5A5A5A; transition: all 0.3s ease;" placeholder="Confirm password" class="focus:outline-none focus:border-purple-300">
+            </div>
+            
+            <button type="submit" style="width: 100%; background-color: #A89ACF; color: white; font-weight: 500; padding: 0.75rem; border: none; border-radius: 1rem; cursor: pointer; transition: all 0.3s ease; font-size: 1rem; margin-top: 1rem;" class="hover:opacity-90">Create Account</button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 1.5rem; color: #8B8B8B; font-weight: 500;">
+            Already have an account? <a href="{{ url_for('auth.login') }}" style="color: #A89ACF; font-weight: 600; text-decoration: none; transition: all 0.2s;" class="hover:opacity-70">Log in here</a>
+        </p>
+        
+        <div style="background: rgba(168, 154, 207, 0.1); border-left: 3px solid #A89ACF; border-radius: 0.8rem; padding: 1rem; margin-top: 1.5rem;">
+            <p style="color: #5A5A5A; font-size: 0.9rem;"><strong>✨ Safe & Private:</strong> Your emotional data is encrypted and never shared.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

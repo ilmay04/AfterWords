@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Journal Entry - AfterWords{% endblock %}
+
+{% block content %}
+<div style="max-width: 56rem; margin: 0 auto;">
+    <div style="background: linear-gradient(135deg, white 0%, #FEFBF7 100%); border: 1px solid #E8D9D9; border-radius: 1.5rem; box-shadow: 0 4px 15px rgba(168, 154, 207, 0.08); padding: 2rem;">
+        <h1 style="font-size: 2rem; font-weight: 600; color: #8B7BA8; margin-bottom: 1.5rem;">✏️ Edit Your Entry</h1>
+        
+        <form method="POST" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            
+            <div>
+                <label style="display: block; color: #5A5A5A; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.95rem;">Title</label>
+                <input type="text" name="title" required value="{{ entry.title }}" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid #E8D9D9; border-radius: 1rem; font-size: 1rem; background-color: #FFFCF9; color: #5A5A5A; transition: all 0.3s ease;" class="focus:outline-none focus:border-purple-300">
+            </div>
+            
+            <div>
+                <label style="display: block; color: #5A5A5A; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.95rem;">Your Thoughts & Feelings</label>
+                <textarea name="content" required rows="12" style="width: 100%; padding: 1rem; border: 1px solid #E8D9D9; border-radius: 1rem; font-size: 1rem; background-color: #FFFCF9; color: #5A5A5A; transition: all 0.3s ease; font-family: inherit; resize: vertical;" class="focus:outline-none focus:border-purple-300">{{ entry.content }}</textarea>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button type="submit" style="background-color: #A89ACF; color: white; font-weight: 600; padding: 0.75rem 1.5rem; border: none; border-radius: 1rem; cursor: pointer; transition: all 0.3s ease;" class="hover:opacity-90">💾 Save Changes</button>
+                <a href="{{ url_for('journal.view_entry', entry_id=entry.id) }}" style="background-color: #F0EEEF; color: #5A5A5A; font-weight: 600; padding: 0.75rem 1.5rem; border-radius: 1rem; text-decoration: none; transition: all 0.3s ease;" class="hover:opacity-80">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

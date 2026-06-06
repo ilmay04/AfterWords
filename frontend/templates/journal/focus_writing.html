@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Writing Mode - AfterWords</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            transition: background-color 0.5s ease;
+            background: linear-gradient(135deg, #FEFBF7 0%, #F8F3F0 100%);
+        }
+
+        /* Mood-based background colors */
+        body.mood-happy {
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFF5D4 100%);
+        }
+
+        body.mood-sad {
+            background: linear-gradient(135deg, #E6F0FF 0%, #D4E5F0 100%);
+        }
+
+        body.mood-angry {
+            background: linear-gradient(135deg, #FFE6E6 0%, #F0D4D4 100%);
+        }
+
+        body.mood-anxious {
+            background: linear-gradient(135deg, #FFF0E6 0%, #F0E0D4 100%);
+        }
+
+        body.mood-neutral {
+            background: linear-gradient(135deg, #F0F0F0 0%, #E8E8E8 100%);
+        }
+
+        .focus-container {
+            display: flex;
+            height: 100vh;
+            gap: 0;
+        }
+
+        .writing-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 3rem;
+            overflow-y: auto;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #8B7BA8;
+            letter-spacing: 1px;
+        }
+
+        .focus-mode-badge {
+            background: rgba(168, 154, 207, 0.2);
+            color: #8B7BA8;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .word-count {
+            color: #A89ACF;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: #8B7BA8;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input[type="text"],
+        .form-group textarea {
+            width: 100%;
+            border: none;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 1rem;
+            border-radius: 1rem;
+            font-family: inherit;
+            font-size: 1rem;
+            color: #5A5A5A;
+            resize: none;
+            outline: none;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group textarea:focus {
+            background: rgba(255, 255, 255, 0.85);
+            border-color: #A89ACF;
+            box-shadow: 0 0 0 3px rgba(168, 154, 207, 0.1);
+        }
+
+        .form-group input[type="text"] {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .form-group textarea {
+            flex: 1;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            min-height: 350px;
+            scrollbar-width: thin;
+            scrollbar-color: #A89ACF transparent;
+        }
+
+        .form-group textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .form-group textarea::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .form-group textarea::-webkit-scrollbar-thumb {
+            background: #A89ACF;
+            border-radius: 4px;
+        }
+
+        .ai-response-section {
+            flex: 0 0 40%;
+            padding: 2rem 2.5rem;
+            background: rgba(255, 255, 255, 0.4);
+            border-left: 1px solid rgba(168, 154, 207, 0.2);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            color: #8B7BA8;
+            font-weight: 600;
+        }
+
+        .ai-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #A8D5BA;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .ai-response {
+            background: linear-gradient(135deg, rgba(168, 154, 207, 0.08) 0%, rgba(168, 154, 207, 0.04) 100%);
+            border: 1px solid rgba(168, 154, 207, 0.2);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            color: #5A5A5A;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            min-height: 150px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .ai-response.typing {
+            color: #A89ACF;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: #A89ACF;
+            margin-left: 3px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: auto;
+            padding-top: 1.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-save {
+            background-color: #A89ACF;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background-color: #8B7BA8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(168, 154, 207, 0.3);
+        }
+
+        .btn-cancel {
+            background-color: #F0EEEF;
+            color: #5A5A5A;
+        }
+
+        .btn-cancel:hover {
+            background-color: #E8E3E5;
+        }
+
+        .bottom-controls {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .mood-indicator {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 1rem;
+            padding: 0.75rem 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #8B7BA8;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1024px) {
+            .focus-container {
+                flex-direction: column;
+            }
+
+            .ai-response-section {
+                border-left: none;
+                border-top: 1px solid rgba(168, 154, 207, 0.2);
+                flex: 0 0 auto;
+                max-height: 40vh;
+            }
+        }
+
+        .emoji-pulse {
+            display: inline-block;
+            font-size: 1.2rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .emoji-pulse.spinning {
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body class="mood-neutral">
+    <div class="focus-container">
+        <!-- Writing Section -->
+        <div class="writing-section">
+            <div class="header">
+                <div>
+                    <h1>✨ Focus Writing Mode</h1>
+                    <p style="color: #A89ACF; font-size: 0.9rem; margin-top: 0.3rem;">Your safe space for honest expression</p>
+                </div>
+                <div style="text-align: right;">
+                    <div class="focus-mode-badge">🎯 FOCUS MODE</div>
+                    <div class="word-count" style="margin-top: 0.5rem;"><span id="wordCount">0</span> words</div>
+                </div>
+            </div>
+
+            <form id="focusWritingForm" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                <!-- Title -->
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input type="text" id="title" name="title" placeholder="Give your entry a meaningful title..." required>
+                </div>
+
+                <!-- Content -->
+                <div class="form-group">
+                    <label for="content">Your Thoughts</label>
+                    <textarea id="content" name="content" placeholder="Write freely. There's no judgment here. This space is only for you..." required></textarea>
+                </div>
+
+                <!-- Actions -->
+                <div class="actions">
+                    <button type="submit" class="btn btn-save">💾 Save Entry</button>
+                    <a href="{{ url_for('journal.list_entries') }}" class="btn btn-cancel" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">← Exit Focus Mode</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- AI Response Section -->
+        <div class="ai-response-section">
+            <div class="ai-header">
+                <span class="ai-status"></span>
+                <span>💭 Reflections</span>
+            </div>
+
+            <div class="ai-response" id="aiResponse">
+                <p>Start writing to receive supportive reflections...</p>
+            </div>
+
+            <div class="bottom-controls">
+                <div class="mood-indicator" id="moodIndicator">
+                    <span class="emoji-pulse" id="moodEmoji">✨</span> Neutral
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const titleInput = document.getElementById('title');
+        const contentInput = document.getElementById('content');
+        const aiResponse = document.getElementById('aiResponse');
+        const wordCountDisplay = document.getElementById('wordCount');
+        const form = document.getElementById('focusWritingForm');
+        const moodIndicator = document.getElementById('moodIndicator');
+        const moodEmoji = document.getElementById('moodEmoji');
+        let currentMood = 'neutral';
+
+        // Track content and update word count + AI response
+        contentInput.addEventListener('input', function() {
+            // Update word count
+            const words = this.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+            wordCountDisplay.textContent = words;
+
+            // Auto-save AI response after 2 seconds of inactivity
+            clearTimeout(window.aiResponseTimeout);
+            window.aiResponseTimeout = setTimeout(() => {
+                if (this.value.length > 10) {
+                    updateAIResponse(this.value);
+                }
+            }, 2000);
+        });
+
+        // Mood-based background update
+        function updateMoodBackground(mood) {
+            document.body.className = `mood-${mood}`;
+            currentMood = mood;
+
+            // Update mood emoji
+            const moodEmojis = {
+                'happy': '😊',
+                'sad': '💙',
+                'angry': '🔥',
+                'anxious': '🌊',
+                'neutral': '✨'
+            };
+
+            const moodLabels = {
+                'happy': 'Happy',
+                'sad': 'Sad',
+                'angry': 'Frustrated',
+                'anxious': 'Anxious',
+                'neutral': 'Neutral'
+            };
+
+            moodEmoji.textContent = moodEmojis[mood] || '✨';
+            moodIndicator.innerHTML = `<span class="emoji-pulse">${moodEmojis[mood]}</span> ${moodLabels[mood]}`;
+        }
+
+        // Type animation for AI response
+        function typeResponse(text, element) {
+            element.innerHTML = '';
+            element.classList.add('typing');
+            let index = 0;
+            
+            function type() {
+                if (index < text.length) {
+                    element.innerHTML += text.charAt(index);
+                    index++;
+                    setTimeout(type, 30); // Typing speed
+                } else {
+                    element.classList.remove('typing');
+                }
+            }
+            
+            type();
+        }
+
+        // Update AI response based on content
+        async function updateAIResponse(content) {
+            try {
+                const formData = new FormData();
+                formData.append('text', content);
+                formData.append('csrf_token', document.querySelector('[name=csrf_token]').value);
+
+                const response = await fetch('{{ url_for("api.api_analyze") }}', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    const emotion = data.emotion.emotion;
+                    
+                    // Update mood background
+                    updateMoodBackground(emotion);
+
+                    // Generate AI response based on emotion
+                    const aiMessages = {
+                        'happy': '🌟 It sounds like things are going well for you! This positive energy is wonderful. Keep embracing these good moments!',
+                        'sad': '💙 I hear you. It\'s okay to feel down sometimes. Remember, difficult feelings are temporary, and you\'re never alone in this.',
+                        'angry': '🔥 Sometimes frustration builds up. It\'s good to express it here. Once you\'ve let it out, take time to cool down and reflect.',
+                        'anxious': '🌊 Anxiety can feel overwhelming, but you\'re doing great by acknowledging it. Try slowing down, breathe deeply, and remember: you are safe.',
+                        'neutral': '✨ You\'re thoughtfully processing your experiences. This balanced perspective will help you make sense of things.'
+                    };
+
+                    const message = aiMessages[emotion] || 'Thank you for sharing your thoughts. 💜';
+                    typeResponse(message, aiResponse);
+                }
+            } catch (error) {
+                console.error('Error analyzing text:', error);
+            }
+        }
+
+        // Form submission
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('.btn-save');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Saving...';
+
+            try {
+                await new Promise(resolve => setTimeout(resolve, 500));
+                this.submit();
+            } catch (error) {
+                console.error('Error:', error);
+                submitBtn.disabled = false;
+                submitBtn.textContent = '💾 Save Entry';
+            }
+        });
+
+        // Initial AI message
+        typeResponse('Start writing to receive supportive reflections...', aiResponse);
+    </script>
+</body>
+</html>

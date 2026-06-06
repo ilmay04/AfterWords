@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}{{ entry.title }} - AfterWords{% endblock %}
+
+{% block content %}
+<div style="max-width: 56rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem;">
+    <!-- Entry Header -->
+    <div style="background: linear-gradient(135deg, white 0%, #FEFBF7 100%); border: 1px solid #E8D9D9; border-radius: 1.5rem; box-shadow: 0 4px 15px rgba(168, 154, 207, 0.08); padding: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+            <div>
+                <h1 style="font-size: 2rem; font-weight: 600; color: #8B7BA8; margin-bottom: 0.5rem;">{{ entry.title }}</h1>
+                <p style="color: #8B8B8B; font-size: 0.95rem;">{{ entry.created_at.strftime('%B %d, %Y at %I:%M %p') }}</p>
+            </div>
+            <span style="padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.85rem; font-weight: 600; white-space: nowrap; margin-left: 1rem; {% if 'Low' in entry.risk_level %}background-color: rgba(168, 213, 186, 0.2); color: #6B9B7D;{% elif 'Medium' in entry.risk_level %}background-color: rgba(244, 212, 168, 0.2); color: #C89050;{% elif 'High' in entry.risk_level %}background-color: rgba(232, 149, 106, 0.2); color: #A85530;{% else %}background-color: rgba(217, 100, 100, 0.2); color: #8B0000;{% endif %}">
+                Risk: {{ entry.risk_level }}
+            </span>
+        </div>
+        
+        <div style="border-top: 1px solid #E8D9D9; padding-top: 1.5rem; margin-top: 1.5rem;">
+            <p style="color: #5A5A5A; white-space: pre-wrap; line-height: 1.6;">{{ entry.content }}</p>
+        </div>
+    </div>
+
+    <!-- Trigger Detection Warning (if triggers detected) -->
+    {% if entry.triggers_detected and entry.triggers_detected|length > 0 %}
+    <div style="{% if entry.trigger_severity == 'critical' %}background: linear-gradient(135deg, rgba(217, 100, 100, 0.1) 0%, rgba(217, 100, 100, 0.05) 100%); border: 1px solid rgba(217, 100, 100, 0.3); border-left: 4px solid #D96464;{% elif entry.trigger_severity == 'high' %}background: linear-gradient(135deg, rgba(232, 149, 106, 0.1) 0%, rgba(232, 149, 106, 0.05) 100%); border: 1px solid rgba(232, 149, 106, 0.3); border-left: 4px solid #E8956A;{% elif entry.trigger_severity == 'medium' %}background: linear-gradient(135deg, rgba(244, 165, 104, 0.1) 0%, rgba(244, 165, 104, 0.05) 100%); border: 1px solid rgba(244, 165, 104, 0.3); border-left: 4px solid #F4A568;{% else %}background: linear-gradient(135deg, rgba(168, 213, 186, 0.1) 0%, rgba(168, 213, 186, 0.05) 100%); border: 1px solid rgba(168, 213, 186, 0.3); border-left: 4px solid #A8D5BA;{% endif %} border-radius: 1.2rem; padding: 1.5rem; margin: 0;">
+        <p style="{% if entry.trigger_severity == 'critical' %}color: #8B0000;{% elif entry.trigger_severity == 'high' %}color: #A85530;{% elif entry.trigger_severity == 'medium' %}color: #C89050;{% else %}color: #4A7B5C;{% endif %} font-weight: 700; margin-bottom: 0.75rem;">
+            {% if entry.trigger_severity == 'critical' %}🚨 Critical Content Detected{% elif entry.trigger_severity == 'high' %}⚠️ Sensitive Content Detected{% elif entry.trigger_severity == 'medium' %}ℹ️ Trigger Topics Mentioned{% else %}👁️ Important Topics Detected{% endif %}
+        </p>
+        <p style="color: #5A5A5A; margin-bottom: 1rem; line-height: 1.6;">
+            We detected some sensitive topics in your entry. These conversations are important, and we want you to know that support is available.
+        </p>
+        
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
+            {% for category, data in entry.triggers_detected.items() %}
+                <div style="background: rgba(255, 255, 255, 0.6); border-radius: 0.75rem; padding: 0.75rem;">
+                    <p style="color: #5A5A5A; font-weight: 600; margin-bottom: 0.3rem; text-transform: capitalize;">{{ category.replace('_', ' ') }}</p>
+                    <p style="color: #8B8B8B; font-size: 0.9rem;">{{ data.support }}</p>
+                </div>
+            {% endfor %}
+        </div>
+        
+        {% if entry.trigger_severity == 'critical' %}
+            <div style="background: rgba(255, 255, 255, 0.7); border-radius: 0.75rem; padding: 1rem; margin-top: 1rem; border: 1px solid rgba(217, 100, 100, 0.3);">
+                <p style="color: #8B0000; font-weight: 600; margin-bottom: 0.5rem;">🆘 In Crisis? Reach Out</p>
+                <ul style="color: #5A5A5A; font-size: 0.9rem; margin: 0; padding-left: 1.5rem;">
+                    <li><strong>National Suicide Prevention Lifeline:</strong> 1-800-273-8255</li>
+                    <li><strong>Crisis Text Line:</strong> Text HOME to 741741</li>
+                    <li><strong>Emergency Services:</strong> Call 911</li>
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Emotion Analysis & Statistics -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+        <!-- Emotion Analysis -->
+        <div style="background: linear-gradient(135deg, white 0%, #FEFBF7 100%); border: 1px solid #E8D9D9; border-radius: 1.5rem; box-shadow: 0 4px 15px rgba(168, 154, 207, 0.08); padding: 1.5rem;">
+            <h3 style="font-size: 1.1rem; font-weight: 600; color: #8B7BA8; margin-bottom: 1rem;">💭 Emotional Analysis</h3>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div>
+                    <p style="color: #8B8B8B; font-size: 0.85rem; margin-bottom: 0.3rem;">Detected Emotion</p>
+                    <p style="font-size: 1.5rem; font-weight: 600; color: #A89ACF; text-transform: capitalize;">{{ entry.emotion_label }}</p>
+                </div>
+                <div>
+                    <p style="color: #8B8B8B; font-size: 0.85rem; margin-bottom: 0.3rem;">Sentiment Score</p>
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="flex: 1; background: #E8D9D9; border-radius: 1rem; height: 0.5rem; overflow: hidden;">
+                            <div style="background: linear-gradient(90deg, #D9A5A5 0%, #A89ACF 50%, #A8D5BA 100%); height: 100%; width: {{ (entry.sentiment_score + 1) * 50 }}%;"></div>
+                        </div>
+                        <span style="font-weight: 600; color: #5A5A5A; min-width: 3rem;">{{ (entry.sentiment_score * 100)|int }}%</span>
+                    </div>
+                </div>
+                <div>
+                    <p style="color: #8B8B8B; font-size: 0.85rem; margin-bottom: 0.3rem;">Sentiment Label</p>
+                    <p style="font-size: 1rem; font-weight: 600; color: #5A5A5A; text-transform: capitalize;">{{ entry.sentiment_label.replace('_', ' ') }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Entry Statistics -->
+        <div style="background: linear-gradient(135deg, white 0%, #FEFBF7 100%); border: 1px solid #E8D9D9; border-radius: 1.5rem; box-shadow: 0 4px 15px rgba(168, 154, 207, 0.08); padding: 1.5rem;">
+            <h3 style="font-size: 1.1rem; font-weight: 600; color: #8B7BA8; margin-bottom: 1rem;">📊 Entry Statistics</h3>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div>
+                    <p style="color: #8B8B8B; font-size: 0.85rem; margin-bottom: 0.3rem;">Word Count</p>
+                    <p style="font-size: 1.5rem; font-weight: 600; color: #A89ACF;">{{ entry.word_count }}</p>
+                </div>
+                <div>
+                    <p style="color: #8B8B8B; font-size: 0.85rem; margin-bottom: 0.3rem;">Risk Assessment</p>
+                    <p style="font-size: 1rem; font-weight: 600; {% if 'Low' in entry.risk_level %}color: #A8D5BA;{% elif 'Medium' in entry.risk_level %}color: #F4A568;{% elif 'High' in entry.risk_level %}color: #E8956A;{% else %}color: #D96464;{% endif %}">{{ entry.risk_level }}</p>
+                </div>
+                <div>
+                    <p style="color: #8B8B8B; font-size: 0.85rem; margin-bottom: 0.3rem;">Last Updated</p>
+                    <p style="font-size: 1rem; font-weight: 600; color: #5A5A5A;">{{ entry.updated_at.strftime('%B %d, %Y') }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="{{ url_for('journal.edit_entry', entry_id=entry.id) }}" style="background-color: #A89ACF; color: white; font-weight: 600; padding: 0.75rem 1.5rem; border: none; border-radius: 1rem; text-decoration: none; cursor: pointer; transition: all 0.3s ease;" class="hover:opacity-90">✏️ Edit</a>
+        <form method="POST" action="{{ url_for('journal.delete_entry', entry_id=entry.id) }}" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this entry?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <button type="submit" style="background-color: #D9A5A5; color: white; font-weight: 600; padding: 0.75rem 1.5rem; border: none; border-radius: 1rem; cursor: pointer; transition: all 0.3s ease;" class="hover:opacity-90">🗑️ Delete</button>
+        </form>
+        <a href="{{ url_for('journal.list_entries') }}" style="background-color: #F0EEEF; color: #5A5A5A; font-weight: 600; padding: 0.75rem 1.5rem; border-radius: 1rem; text-decoration: none; transition: all 0.3s ease;" class="hover:opacity-80">← Back to Entries</a>
+    </div>
+
+    <!-- Insights -->
+    <div style="background: rgba(168, 154, 207, 0.08); border-left: 4px solid #A89ACF; border-radius: 1.2rem; padding: 1.5rem;">
+        <h3 style="font-size: 1rem; font-weight: 600; color: #8B7BA8; margin-bottom: 0.75rem;">💡 Insights</h3>
+        <p style="color: #5A5A5A; line-height: 1.6;">
+            {% if entry.sentiment_score > 0.5 %}
+                This entry reflects a very positive emotional state. Keep up the positive momentum! 🌟
+            {% elif entry.sentiment_score > 0.1 %}
+                This entry shows generally positive feelings. That's a good sign! 💫
+            {% elif entry.sentiment_score < -0.5 %}
+                This entry indicates significant emotional stress. Consider reaching out to someone you trust. 🤝
+            {% elif entry.sentiment_score < -0.1 %}
+                This entry shows some negative emotions. It might help to talk about your feelings with someone. 💚
+            {% else %}
+                This entry reflects a neutral emotional state. Your feelings seem balanced. ☯️
+            {% endif %}
+        </p>
+    </div>
+
+    <!-- Risk-Based Recommendations -->
+    {% if recommendations %}
+        {% if recommendations.warnings %}
+            <div style="background: linear-gradient(135deg, rgba(217, 100, 100, 0.1) 0%, rgba(217, 100, 100, 0.05) 100%); border: 1px solid rgba(217, 100, 100, 0.3); border-left: 4px solid #D96464; border-radius: 1.2rem; padding: 1.5rem; margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1.1rem; font-weight: 600; color: #8B0000; margin-bottom: 1rem;">⚠️ Important Notice</h3>
+                {% for warning in recommendations.warnings %}
+                    <p style="color: #5A5A5A; line-height: 1.6; margin-bottom: 0.5rem;">{{ warning }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        {% if recommendations.resource_links %}
+            <div style="background: linear-gradient(135deg, rgba(168, 213, 186, 0.1) 0%, rgba(168, 213, 186, 0.05) 100%); border: 1px solid rgba(168, 213, 186, 0.3); border-left: 4px solid #A8D5BA; border-radius: 1.2rem; padding: 1.5rem; margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1.1rem; font-weight: 600; color: #6B9B7D; margin-bottom: 1rem;">📞 Support Resources</h3>
+                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    {% for resource in recommendations.resource_links %}
+                        <div style="background: white; border-radius: 0.75rem; padding: 1rem; border-left: 3px solid #A8D5BA;">
+                            <p style="font-weight: 600; color: #5A5A5A; margin-bottom: 0.25rem;">{{ resource.title }}</p>
+                            <p style="color: #6B9B7D; font-family: monospace; font-weight: 600;">{{ resource.hotline }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+        
+        {% if recommendations.action_items %}
+            <div style="background: linear-gradient(135deg, rgba(244, 165, 104, 0.1) 0%, rgba(244, 165, 104, 0.05) 100%); border: 1px solid rgba(244, 165, 104, 0.3); border-left: 4px solid #F4A568; border-radius: 1.2rem; padding: 1.5rem; margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1.1rem; font-weight: 600; color: #C89050; margin-bottom: 1rem;">✅ Recommended Actions</h3>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    {% for action in recommendations.action_items %}
+                        <li style="color: #5A5A5A; line-height: 1.6; margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;">
+                            <span style="position: absolute; left: 0; color: #F4A568; font-weight: 600;">→</span>
+                            {{ action }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        
+        {% if recommendations.positive_notes %}
+            <div style="background: linear-gradient(135deg, rgba(168, 213, 186, 0.08) 0%, rgba(168, 154, 207, 0.08) 100%); border-left: 4px solid #A89ACF; border-radius: 1.2rem; padding: 1.5rem; margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1.1rem; font-weight: 600; color: #8B7BA8; margin-bottom: 0.75rem;">💚 Positive Observations</h3>
+                {% for note in recommendations.positive_notes %}
+                    <p style="color: #5A5A5A; line-height: 1.6; margin-bottom: 0.5rem;">{{ note }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endif %}
+
+    <!-- Self-Care Suggestions -->
+    <div style="background: rgba(168, 213, 186, 0.08); border-left: 4px solid #A8D5BA; border-radius: 1.2rem; padding: 1.5rem;">
+        <h3 style="font-size: 1.1rem; font-weight: 600; color: #6B9B7D; margin-bottom: 1rem;">🌿 Personalized Care Suggestions</h3>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            {% for suggestion in suggestions %}
+                <div style="background: white; border-left: 3px solid #A8D5BA; border-radius: 0.75rem; padding: 1rem;">
+                    <p style="color: #5A5A5A; line-height: 1.5;">{{ suggestion }}</p>
+                </div>
+            {% endfor %}
+        </div>
+        <p style="font-size: 0.85rem; color: #6B9B7D; margin-top: 1rem; font-style: italic;">These suggestions are tailored to your emotional state and risk level. 💚</p>
+    </div>
+</div>
+{% endblock %}

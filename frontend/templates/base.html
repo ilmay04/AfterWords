@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AfterWords - Emotional Pattern Detection{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav style="background: linear-gradient(135deg, #FFFCF9 0%, #FEFBF7 100%); border-bottom: 1px solid #E8D9D9; box-shadow: 0 2px 8px rgba(168, 154, 207, 0.08);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/" class="text-2xl font-bold" style="color: #A89ACF; letter-spacing: -0.5px;">🌸 AfterWords</a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    {% if current_user.is_authenticated %}
+                        <span style="color: #8B8B8B; font-weight: 500;">Hello, {{ current_user.username }}!</span>
+                        <a href="{{ url_for('main.dashboard') }}" style="color: #A89ACF; transition: all 0.2s;" class="hover:opacity-70">Dashboard</a>
+                        <a href="{{ url_for('journal.list_entries') }}" style="color: #A89ACF; transition: all 0.2s;" class="hover:opacity-70">Entries</a>
+                        <a href="{{ url_for('dashboard.analytics') }}" style="color: #A89ACF; transition: all 0.2s;" class="hover:opacity-70">Analytics</a>
+                        <a href="{{ url_for('auth.logout') }}" style="color: #D9A8A8; transition: all 0.2s;" class="hover:opacity-70">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('auth.login') }}" style="color: #A89ACF; transition: all 0.2s;" class="hover:opacity-70">Login</a>
+                        <a href="{{ url_for('auth.register') }}" style="background-color: #A89ACF; color: white; padding: 0.6rem 1.2rem; border-radius: 0.8rem; transition: all 0.3s;" class="hover:opacity-80">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flashed Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="max-w-7xl mx-auto mt-4 px-4">
+                    <div style="padding: 1rem; border-radius: 1rem; border-left: 4px solid; {% if category == 'error' %}background-color: rgba(217, 168, 168, 0.1); border-left-color: #D9A8A8; color: #8B5555;{% else %}background-color: rgba(168, 213, 186, 0.1); border-left-color: #A8D5BA; color: #5A8B6B;{% endif %}">
+                        {{ message }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: linear-gradient(135deg, #FFFCF9 0%, #FEFBF7 100%); border-top: 1px solid #E8D9D9; margin-top: 3rem;">
+        <div class="max-w-7xl mx-auto px-4 py-8 text-center">
+            <p style="color: #8B8B8B;">✨ &copy; 2026 AfterWords. Taking care of your emotional wellbeing.</p>
+            <p style="color: #A89ACF; font-size: 0.9rem; margin-top: 0.8rem;"><strong>Gentle reminder:</strong> This is for self-reflection and awareness. For medical concerns, please reach out to a professional. 💚</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

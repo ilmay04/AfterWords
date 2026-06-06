@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfterWords - Express Your Emotions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Main Landing Container -->
+    <div class="landing-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar fade-in">
+            <div class="navbar-content">
+                <div class="logo">
+                    <span class="logo-icon">📝</span>
+                    <span class="logo-text">AfterWords</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#why-us" class="nav-link">Why Us</a>
+                    <button class="nav-btn btn-login" onclick="scrollToAuth('login')">Login</button>
+                    <button class="nav-btn btn-signup" onclick="scrollToAuth('signup')">Sign Up</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content fade-in-up">
+                <h1 class="main-title">
+                    <span class="title-word">Express</span>
+                    <span class="title-word">Your</span>
+                    <span class="title-word">Emotions</span>
+                </h1>
+                <p class="hero-subtitle">Transform your feelings into insights. Journal with emotion analysis and find clarity in your thoughts.</p>
+                
+                <div class="hero-cta">
+                    <button class="cta-btn cta-primary" onclick="scrollToAuth('signup')">
+                        Start Your Journey
+                        <span class="btn-icon">→</span>
+                    </button>
+                    <button class="cta-btn cta-secondary" onclick="scrollToAuth('login')">
+                        Already have an account?
+                    </button>
+                </div>
+
+                <!-- Floating Cards Preview -->
+                <div class="floats-container">
+                    <div class="float-card float-1">
+                        <span class="card-emoji">📖</span>
+                        <p>Write Freely</p>
+                    </div>
+                    <div class="float-card float-2">
+                        <span class="card-emoji">💭</span>
+                        <p>Analyze Deep</p>
+                    </div>
+                    <div class="float-card float-3">
+                        <span class="card-emoji">✨</span>
+                        <p>Grow More</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <div class="features-header fade-in">
+                <h2>Powerful Features for Your Journey</h2>
+                <p>Everything you need to understand and transform your emotions</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card slide-in" style="--delay: 0s">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Emotion Analysis</h3>
+                    <p>Advanced NLP technology analyzes your entries to identify patterns and insights about your emotional state.</p>
+                </div>
+
+                <div class="feature-card slide-in" style="--delay: 0.1s">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analytics Dashboard</h3>
+                    <p>Visual representation of your emotional trends, helping you understand yourself better over time.</p>
+                </div>
+
+                <div class="feature-card slide-in" style="--delay: 0.2s">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Private & Secure</h3>
+                    <p>Your thoughts are completely private. Built with security at the core to protect your personal data.</p>
+                </div>
+
+                <div class="feature-card slide-in" style="--delay: 0.3s">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>Journaling Streaks</h3>
+                    <p>Build consistent writing habits and track your progress with daily streaks and achievements.</p>
+                </div>
+
+                <div class="feature-card slide-in" style="--delay: 0.4s">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Focus Writing</h3>
+                    <p>Distraction-free writing environment designed to help you express yourself without interruptions.</p>
+                </div>
+
+                <div class="feature-card slide-in" style="--delay: 0.5s">
+                    <div class="feature-icon">🌈</div>
+                    <h3>Mood Tracking</h3>
+                    <p>Track your mood with every entry and discover what influences your emotional well-being.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Us Section -->
+        <section class="why-us" id="why-us">
+            <div class="why-us-content fade-in">
+                <h2>Why Choose AfterWords?</h2>
+                <div class="reasons-grid">
+                    <div class="reason-item">
+                        <div class="reason-number">01</div>
+                        <h4>Therapeutic Benefits</h4>
+                        <p>Journaling has proven therapeutic value. We make it easy, insightful, and powerful.</p>
+                    </div>
+                    <div class="reason-item">
+                        <div class="reason-number">02</div>
+                        <h4>AI-Powered Insights</h4>
+                        <p>Get meaningful analysis of your emotions using cutting-edge natural language processing.</p>
+                    </div>
+                    <div class="reason-item">
+                        <div class="reason-number">03</div>
+                        <h4>Beautiful Experience</h4>
+                        <p>Designed with love. Every interaction is crafted to inspire and motivate you.</p>
+                    </div>
+                    <div class="reason-item">
+                        <div class="reason-number">04</div>
+                        <h4>Community Driven</h4>
+                        <p>Join thousands of users on their emotional growth journey with AfterWords.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section fade-in">
+            <div class="cta-content">
+                <h2>Ready to Express Yourself?</h2>
+                <p>Start your journey towards emotional clarity today. It takes less than a minute to get started.</p>
+                <button class="cta-btn cta-large" onclick="scrollToAuth('signup')">
+                    Begin Now
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 AfterWords. Designed with 💜 for your emotional growth.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+</body>
+</html>

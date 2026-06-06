@@ -1,0 +1,18 @@
+# AfterWords Project Dependencies
+# Install with: pip install -r requirements.txt
+
+# Flask Framework
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+
+# Database
+SQLAlchemy>=2.0.16
+
+# NLP & Sentiment Analysis
+TextBlob==0.17.1
+NLTK==3.8.1
+
+# Utilities
+Werkzeug>=2.3.0,<3.0.0

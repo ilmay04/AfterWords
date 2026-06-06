@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}New Journal Entry - AfterWords{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    <div style="background: linear-gradient(135deg, white 0%, #FEFBF7 100%); border: 1px solid #E8D9D9; border-radius: 1.5rem; box-shadow: 0 4px 15px rgba(168, 154, 207, 0.08); padding: 2rem;">
+        <h1 style="font-size: 2rem; font-weight: 500; color: #8B7BA8; margin-bottom: 1.5rem;">✍️ Write Your Story Today</h1>
+        
+        <form method="POST" class="space-y-6">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            
+            <div>
+                <label style="display: block; color: #5A5A5A; font-weight: 500; margin-bottom: 0.6rem; font-size: 0.95rem;">Title</label>
+                <input type="text" name="title" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid #E8D9D9; border-radius: 1rem; font-size: 1rem; background-color: #FFFCF9; color: #5A5A5A; transition: all 0.3s ease;" placeholder="Give your entry a meaningful title..." class="focus:outline-none focus:border-purple-300">
+            </div>
+            
+            <div>
+                <label style="display: block; color: #5A5A5A; font-weight: 500; margin-bottom: 0.6rem; font-size: 0.95rem;">Your Thoughts & Feelings</label>
+                <textarea name="content" required rows="12" style="width: 100%; padding: 1rem; border: 1px solid #E8D9D9; border-radius: 1rem; font-size: 1rem; background-color: #FFFCF9; color: #5A5A5A; transition: all 0.3s ease; font-family: inherit; resize: vertical;" placeholder="Write freely and honestly about your day, feelings, and thoughts... There's no right or wrong here. 💚" class="focus:outline-none focus:border-purple-300"></textarea>
+                <p style="font-size: 0.9rem; color: #A89ACF; margin-top: 0.5rem;">💡 Tip: Write naturally. The more genuine your words, the better we understand your emotions.</p>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button type="submit" style="background-color: #A89ACF; color: white; font-weight: 500; padding: 0.75rem 1.5rem; border: none; border-radius: 1rem; cursor: pointer; transition: all 0.3s ease;" class="hover:opacity-90">Save Entry</button>
+                <a href="{{ url_for('main.dashboard') }}" style="background-color: #F0EEEF; color: #5A5A5A; font-weight: 500; padding: 0.75rem 1.5rem; border-radius: 1rem; text-decoration: none; transition: all 0.3s ease;" class="hover:opacity-80">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Info Box -->
+    <div style="background: rgba(168, 154, 207, 0.1); border-left: 4px solid #A89ACF; border-radius: 1rem; padding: 1.5rem; margin-top: 1.5rem;">
+        <h3 style="font-weight: 600; color: #8B7BA8; margin-bottom: 1rem;">🧠 How Our AI Works</h3>
+        <ul style="color: #5A5A5A; font-size: 0.95rem; space-y: 0.5rem;">
+            <li style="margin-bottom: 0.5rem;">✓ Analyzes your emotional tone and sentiment</li>
+            <li style="margin-bottom: 0.5rem;">✓ Detects emotions (happy, sad, anxious, calm, etc.)</li>
+            <li style="margin-bottom: 0.5rem;">✓ Gently flags signs that you might need support</li>
+            <li>✓ Tracks your emotional wellbeing journey over time</li>
+        </ul>
+    </div>
+
+    <!-- Self-Care Tips -->
+    <div style="background: rgba(168, 213, 186, 0.1); border-left: 4px solid #A8D5BA; border-radius: 1rem; padding: 1.5rem; margin-top: 1.5rem;">
+        <h3 style="font-weight: 600; color: #6B9B7D; margin-bottom: 1rem;">🌿 Self-Care While You Journal</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div style="background: white; padding: 1rem; border-radius: 1rem; border-left: 3px solid #A8D5BA;">
+                <p style="font-weight: 600; color: #5A5A5A; margin-bottom: 0.3rem;">💬 Be Honest</p>
+                <p style="font-size: 0.9rem; color: #8B8B8B;">Write without judgment. Your feelings are valid.</p>
+            </div>
+            <div style="background: white; padding: 1rem; border-radius: 1rem; border-left: 3px solid #A8D5BA;">
+                <p style="font-weight: 600; color: #5A5A5A; margin-bottom: 0.3rem;">🌬️ Take Your Time</p>
+                <p style="font-size: 0.9rem; color: #8B8B8B;">There's no rush. Breathe and go at your pace.</p>
+            </div>
+            <div style="background: white; padding: 1rem; border-radius: 1rem; border-left: 3px solid #A8D5BA;">
+                <p style="font-weight: 600; color: #5A5A5A; margin-bottom: 0.3rem;">✨ Be Kind</p>
+                <p style="font-size: 0.9rem; color: #8B8B8B;">Treat yourself with the compassion you deserve.</p>
+            </div>
+            <div style="background: white; padding: 1rem; border-radius: 1rem; border-left: 3px solid #A8D5BA;">
+                <p style="font-weight: 600; color: #5A5A5A; margin-bottom: 0.3rem;">🎯 Notice</p>
+                <p style="font-size: 0.9rem; color: #8B8B8B;">Observe your patterns without judgment.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
